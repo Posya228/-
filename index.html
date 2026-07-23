@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин Мерча | Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-layout">
+            <div>
+                <h1>⋆ ˚｡⋆୨Пося୧⋆ ˚｡⋆</h1>
+                <p>Добро пожаловать! Здесь вы сможете посмотреть наличие мерча,а также заказать его</p>
+            </div>
+            <!-- Кнопка открытия корзины -->
+            <button id="cartBtn" class="cart-open-btn">🛒 Корзина (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-grid" id="catalog"></div>
+    </main>
+
+    <!-- Модальное окно характеристик товара -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            <div class="modal-layout">
+                <div class="modal-img-container">
+                    <img id="modalImg" src="" alt="Товар">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">Название товара</h2>
+                    <div class="price-tag" id="modalPrice">0 ₽</div>
+                    <div class="status" id="modalStatus">В наличии</div>
+                    
+                    <h3>Характеристики:</h3>
+                    <ul class="specs-list" id="modalSpecs"></ul>
+                    
+                    <!-- Кнопка добавления в корзину из описания -->
+                    <button class="buy-btn" id="addToCartModalBtn">Добавить в корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно КОРЗИНЫ -->
+<div class="modal" id="cartModal">
+    <div class="modal-content cart-content">
+        <span class="close-button" id="closeCartModal">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div id="cartItemsList" class="cart-items-list"></div>
+        
+        <!-- НОВЫЕ ПОЛЯ ДЛЯ КОНТАКТОВ -->
+        <div class="cart-contacts" style="margin-bottom: 15px;">
+            <input type="text" id="customerName" placeholder="Ваше имя" style="width:100%; padding:10px; margin-bottom:10px; border-radius:10px; border:1px solid #ccc; font-family:inherit;">
+            <input type="text" id="customerContact" placeholder="Ваш Telegram (например, @username) или Телефон" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc; font-family:inherit;">
+        </div>
+
+        <div class="cart-summary">
+            <h3>Итого: <span id="cartTotalSum">0</span> ₽</h3>
+            <button class="buy-btn checkout-btn" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+</div>
+
+
+    <footer>
+        <p>&copy; 2026 Магазин Мерча. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
